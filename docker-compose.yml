@@ -1,0 +1,20 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - CACHE_TTL=${CACHE_TTL:-3600}
+      - IG_USER_AGENT=${IG_USER_AGENT:-Instagram 275.0.0.27.98 Android}
+      - IG_APP_ID=${IG_APP_ID:-567067343352427}
